@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vormwerk Web Studios</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef0f3;--card:#fff;--ink:#14161a;--mute:#5d6470;--acc:#3b5bff;--accink:#fff;--line:#dfe2e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101216;--card:#1a1d23;--ink:#f1f2f5;--mute:#9aa1ae;--acc:#7f93ff;--accink:#101216;--line:#2a2e37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101216;--card:#1a1d23;--ink:#f1f2f5;--mute:#9aa1ae;--acc:#7f93ff;--accink:#101216;--line:#2a2e37;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.pill{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:600;font-size:.9rem;transition:transform .2s}
+.pill:hover{transform:scale(1.05)}
+.hero{position:relative;padding:56px 0 72px;display:grid;gap:32px;align-items:center}
+@media(min-width:800px){.hero{grid-template-columns:1.2fr 1fr}}
+h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1;letter-spacing:-.04em;margin:0 0 16px;font-weight:800}
+.en{color:var(--mute)}
+.sub{font-size:1.15rem;max-width:34ch;margin:0}
+.sub+.sub{margin-top:6px}
+.shape{width:min(340px,80%);aspect-ratio:1;background:var(--acc);margin:0 auto;animation:morph 9s ease-in-out infinite,float 6s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}33%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}66%{border-radius:50% 50% 40% 60%/30% 60% 40% 70%}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(6deg)}}
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.box{background:var(--card);border-radius:32px;padding:32px;border:1px solid var(--line);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s}
+.box:hover{transform:translateY(-6px)}
+.box h2{font-size:1.6rem;margin:0 0 10px;letter-spacing:-.03em;line-height:1.1}
+.box p{margin:0}
+.box p+p{color:var(--mute);margin-top:6px;font-size:.95rem}
+.dot{width:44px;height:44px;background:var(--acc);margin-bottom:28px}
+.d1{border-radius:50%}.d2{border-radius:14px}.d3{border-radius:50% 50% 50% 0}
+.big{grid-column:1/-1;background:var(--acc);color:var(--accink);border-color:transparent;min-height:0;margin-top:0}
+.big p+p{color:inherit;opacity:.8}
+.contact{margin:16px 0 56px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.links a{background:var(--bg);color:var(--ink);text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:600;border:1px solid var(--line);transition:transform .2s,background .2s}
+.links a:hover{transform:scale(1.04);background:var(--acc);color:var(--accink)}
+.f{display:grid;gap:12px;margin-top:28px}
+.f label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+.f label span{font-weight:400;opacity:.8}
+.f input,.f textarea{font:inherit;width:100%;border:0;border-radius:20px;padding:14px 18px;background:var(--card);color:var(--ink)}
+.f textarea{min-height:130px;resize:vertical}
+.f input:focus-visible,.f textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.f button{font:inherit;font-weight:600;border:0;cursor:pointer;border-radius:999px;padding:16px 28px;background:var(--ink);color:var(--bg);justify-self:start;transition:transform .2s}
+.f button:hover{transform:scale(1.05)}
+#ok{display:none;margin:0;font-weight:600}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(10,12,16,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.ov.open{display:flex;animation:fi .3s}
+@keyframes fi{from{opacity:0}}
+@keyframes pp{from{opacity:0;transform:scale(.92) translateY(20px)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.pop{background:var(--card);border-radius:32px;padding:32px;max-width:440px;width:100%;display:grid;gap:12px;animation:pp .4s cubic-bezier(.2,.9,.3,1.2)}
+.pop h2{margin:0}.pop p{margin:0 0 8px;color:var(--mute)}
+.pb{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:24px;padding:16px 20px;cursor:pointer;transition:transform .2s,background .2s}
+.pb:hover{transform:translateX(6px);background:var(--acc);color:var(--accink)}
+.pb b{display:block}.pb small{opacity:.7}
+.x{font:inherit;border:0;background:none;color:var(--mute);cursor:pointer;justify-self:center;padding:8px}
+.demo{position:fixed;inset:0;z-index:50;background:#fff;color:#1b1b1f;overflow-y:auto;display:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.demo.open{display:block;animation:fi .4s}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:#f1f2f4;border-bottom:1px solid #ddd}
+.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840;margin-right:36px;flex:none}
+.url{flex:1;background:#fff;border-radius:999px;padding:6px 16px;font-size:.85rem;color:#555;text-align:center}
+.bar button{font:inherit;font-size:.85rem;border:0;background:#1b1b1f;color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+.in2{max-width:960px;margin:0 auto;padding:0 20px 60px}
+.demo .a{opacity:0}.demo.open .a{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.demo h3{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.03em}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-weight:700}
+.h1s{background:#f6efe6;border-radius:36px;padding:48px 32px;margin-bottom:24px}
+.pg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.prod{background:#faf7f2;border-radius:28px;padding:20px;transition:transform .3s}
+.prod:hover{transform:translateY(-6px)}
+.pi{height:140px;background:var(--c);margin-bottom:14px;animation:bob 4s ease-in-out infinite}
+.prod h4{margin:0}.prod p{margin:4px 0 12px;color:#666}
+.add{font:inherit;border:0;border-radius:999px;background:#1b1b1f;color:#fff;padding:10px 16px;cursor:pointer;transition:transform .2s}
+.add:active{transform:scale(.9)}
+.cart{background:#1b1b1f;color:#fff;border-radius:999px;padding:8px 16px;font-size:.9rem}
+.cart.bump{animation:bob .4s}
+.h2s{background:#0f3d2e;color:#fff;border-radius:36px;padding:56px 32px;margin-bottom:24px}
+.h2s p{max-width:44ch;opacity:.85;margin:0}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.st div{background:#e8f3ee;border-radius:24px;padding:20px;text-align:center}
+.st b{display:block;font-size:1.8rem;color:#0f3d2e}
+.wd{background:#f3f4f2;border-radius:28px;padding:24px;margin-bottom:12px}
+.wd h4{margin:0 0 6px}.wd p{margin:0;color:#555}
+.ct{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ct span{background:#0f3d2e;color:#fff;border-radius:999px;padding:12px 20px}
+.dk{background:#0e0e10;color:#f2efe9;font-family:Georgia,"Times New Roman",serif}
+.dk .bar{background:#1a1a1d;border-color:#2a2a2e}.dk .url{background:#0e0e10;color:#aaa}.dk .bar button{background:#f2efe9;color:#0e0e10}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:28px 0}
+.gl div{height:240px;border-radius:28px;background:var(--g);display:flex;align-items:flex-end;padding:18px;font-style:italic;overflow:hidden;transition:transform .5s,border-radius .5s}
+.gl div:hover{transform:scale(1.04);border-radius:60px}
+.bk{display:inline-block;background:#f2efe9;color:#0e0e10;border-radius:999px;padding:14px 28px;font-family:system-ui,sans-serif;font-weight:600}
+@media(prefers-reduced-motion:reduce){.demo .a,.w,.sr{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wd{from{opacity:0;transform:translateY(40px) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes gs{50%{background-position:100% 100%}}
+@keyframes pl{to{transform:scale(1.5);opacity:0}}
+.hr3{position:relative;padding:48px 0 32px}
+.orb{position:absolute;right:-70px;top:-30px;width:320px;height:320px;border-radius:50%;background:conic-gradient(#c97b63,#d8b45e,#7da38a,#6f8fa8,#c97b63);filter:blur(64px);opacity:.5;animation:spin 14s linear infinite}
+.hr3 h3{position:relative;font-size:clamp(3rem,11vw,6.5rem);font-weight:400;font-style:italic}
+.w{display:inline-block;opacity:0}.demo.open .w{animation:wd .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.mq{overflow:hidden;white-space:nowrap;border-block:1px solid #2e2e33;padding:14px 0;margin:24px 0 32px;font-size:1.25rem;font-style:italic;opacity:.8}
+.mq span{display:inline-block;animation:mq 20s linear infinite}
+.sr{opacity:0;transform:translateY(40px) scale(.96)}.sr.on{opacity:1;transform:none}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.t{position:relative;height:210px;border-radius:28px;background:var(--g);background-size:300% 300%;animation:gs 9s ease-in-out infinite;overflow:hidden;transition:transform .7s,border-radius .5s,opacity .8s}
+.t.tall{grid-row:span 2;height:auto;min-height:434px}
+.t::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-100%);transition:transform .9s}
+.t:hover::after{transform:translateX(100%)}
+.t span{position:absolute;left:20px;bottom:18px;font-size:1.2rem;font-style:italic;opacity:.7;transform:translateY(8px);transition:.4s}
+.t:hover span{opacity:1;transform:none}
+.t.on:hover{transform:scale(1.03);border-radius:56px}
+.bk{position:relative}.bk::before{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid #f2efe9;animation:pl 2s ease-out infinite}
+@keyframes out{to{opacity:0;transform:translateY(60px) scale(.94)}}
+@keyframes po{to{opacity:0;transform:scale(.92) translateY(20px)}}
+@keyframes fo{to{opacity:0}}
+.demo.out{animation:out .4s cubic-bezier(.5,0,.8,.4) forwards;border-radius:36px;pointer-events:none}
+.ov.out{animation:fo .3s forwards}.ov.out .pop{animation:po .3s forwards}
+.pay{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.pay span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:14px 24px;font-weight:600;transition:transform .2s}
+.pay span:hover{transform:scale(1.06)}
+.pay span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:10px}
+.f .rp{display:inline-block;font-weight:400}
+.f .rp input{position:absolute;opacity:0;pointer-events:none;width:auto}
+.rp span{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;opacity:1;cursor:pointer;transition:transform .2s,background .2s}
+.rp input:checked+span{background:var(--acc);color:var(--accink);border-color:transparent;transform:scale(1.05)}
+.rp input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.f2 input[type=text],.f2 input[type=email],.f2 input[type=tel],.f2 textarea{background:var(--bg)}
+.f2 input[type=range]{padding:0;background:none;accent-color:var(--acc);height:28px;flex:1}
+.rg{display:flex;align-items:center;gap:16px}
+#obn.bump{animation:bob .35s}
+.eu{display:flex;align-items:center;background:var(--bg);border-radius:20px;padding:6px 16px;flex:none}
+.eu i{font-style:normal;font-size:1.6rem;font-weight:800}
+.f .eu input{width:4.5ch;background:none;padding:6px 4px;font-size:1.6rem;font-weight:800;-moz-appearance:textfield}
+.eu input::-webkit-outer-spin-button,.eu input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rps{display:flex;gap:10px;flex-wrap:wrap}
+.lb{font-weight:600;font-size:.9rem}.lb span{display:block;font-weight:400;opacity:.8}
+#oz{display:none;margin:0;font-weight:600}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ck{width:96px;height:96px;margin:0 auto 20px}
+.ck path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.demo.open .ck path{animation:dr .6s .6s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.ck path{stroke-dashoffset:0}}
+.onr{background:#f1f2f4;border-radius:32px;padding:24px;margin:24px auto 12px;max-width:420px;color:#666}
+.onr b{display:block;font-size:2.2rem;letter-spacing:.04em;color:#1b1b1f;margin-top:6px}
+.sm{color:#555;margin-bottom:20px}
+.wk{background:#e8edff;border-radius:28px;padding:24px;max-width:520px;margin:0 auto 28px;text-align:left}
+.wk span{display:block;color:#555;margin-top:8px}
+.bb{font:inherit;border:0;background:#1b1b1f;color:#fff;border-radius:999px;padding:16px 28px;cursor:pointer;transition:transform .2s}
+.bb:hover{transform:scale(1.05)}
+.rq{font-weight:400;font-size:.72rem;opacity:.7;margin-left:6px;white-space:nowrap}
+.rg input[type=text]{flex:1;min-width:0}
+.ac{min-height:0;padding:22px 28px;cursor:default}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;background:none;border:0;color:inherit;font:inherit;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;cursor:pointer;text-align:left;padding:0}
+.cbar small{display:block;font-size:.85rem;font-weight:400;letter-spacing:0;opacity:.8}
+.cbar i{width:44px;height:44px;border-radius:50%;background:var(--accink);position:relative;flex:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cbar i::after{content:"";position:absolute;inset:0;margin:auto;width:10px;height:10px;border-right:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:translateY(-2px) rotate(45deg)}
+.ac.open .cbar i{transform:rotate(180deg)}
+.cbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
+.ac.open .cbody{grid-template-rows:1fr}
+.cin{overflow:hidden;min-height:0;opacity:0;transform:translateY(-12px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ac.open .cin{opacity:1;transform:none;transition-delay:.12s}
+.cw{padding-top:24px}
+.rp input[type=checkbox]:checked+span::before{content:"✓ "}
+.nr{display:flex;align-items:center;gap:10px}
+.av{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:var(--accink);font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;flex:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.av:hover{transform:scale(1.12) rotate(-6deg)}
+.ov .pop{max-height:100%;overflow:auto}
+.tst{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:600;z-index:60;transition:transform .5s cubic-bezier(.2,.9,.3,1.2);max-width:92%;text-align:center}
+.tst.on{transform:translate(-50%,0)}
+#ohl{display:grid;gap:10px}
+.ho{background:var(--bg);border-radius:20px;padding:14px 18px;display:grid;gap:2px}
+.ho b{letter-spacing:.03em}
+.ho span{color:var(--mute);font-size:.85rem}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 0 40px}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span class="logo">Vormwerk Web Studios</span><span class="nr"><a class="pill" href="#contact">Contact</a><button type="button" class="av" id="acb" aria-label="Account"></button></span></nav>
+
+<section class="hero">
+<div>
+<h1>Websites die vorm krijgen.</h1>
+<p class="sub">Wij maken en verkopen websites, op maat voor jou.</p>
+<p class="sub en">Websites that take shape.<br>We design and sell websites, made for you.</p>
+</div>
+<div class="shape" aria-hidden="true"></div>
+</section>
+
+<section class="grid">
+<div class="box rv"><div><div class="dot d1"></div><h2>Websites te koop</h2><p>Een professionele website voor jouw bedrijf of idee.</p></div><p>Websites for sale. A professional website for your business or idea.</p></div>
+<div class="box rv"><div><div class="dot d2"></div><h2>Voor elk budget</h2><p>Groot of klein budget, er is altijd een passende oplossing.</p></div><p>For every budget. Big or small, there is always a fitting solution.</p></div>
+<div class="box rv"><div><div class="dot d3"></div><h2>Prijs op aanvraag</h2><p>Vraag vrijblijvend een offerte aan.</p></div><p>Price on request. Ask for a free quote.</p></div>
+</section>
+
+<section class="grid" style="margin:16px 0"><div class="box big rv" style="background:var(--card);color:var(--ink);border-color:var(--line);min-height:0"><div><h2>Voorbeeld websites</h2><p>Bekijk drie voorbeelden van wat wij kunnen maken.</p><p>See three examples of what we can build.</p></div><div class="links"><a href="#voorbeelden" id="op">Bekijk voorbeelden / View examples</a></div></div></section>
+<section class="grid" style="margin:16px 0"><div class="box big rv" style="background:var(--card);color:var(--ink);border-color:var(--line);min-height:0"><div><h2>Koop een website op maat</h2><p>Vertel ons wat je wilt, kies je budget en wij nemen contact op.</p><p>Buy a custom website. Tell us what you want, pick your budget and we will contact you.</p></div>
+<div class="f f2">
+<label>Naam van verzender <span>Your name</span><input id="on" type="text" autocomplete="name" required></label>
+<label>Bedrijfsnaam (optioneel) <span>Company name (optional)</span><input id="oco" type="text" autocomplete="organization"></label>
+<label>Stad <span>City</span><input id="ost" type="text" autocomplete="address-level2" required></label>
+<label>Wat voor website wil je? <span>What kind of website do you want?</span><textarea id="oi" required></textarea></label>
+<div><label class="rp"><input type="checkbox" id="owb"><span>Ik wil een webshop / I want a webshop</span></label></div>
+<label>E-mailadres <span>Email address</span><input id="oe" type="email" autocomplete="email" required></label>
+<label>Hoeveel euro wil je betalen? (€135 – €540) <span>How much do you want to pay? The higher the amount, the better the website.</span><div class="rg"><span class="eu"><i>€</i><input id="obn" type="number" min="135" max="540" step="1" value="270" inputmode="numeric" aria-label="Bedrag in euro / Amount in euro"></span><input id="ob" type="range" min="135" max="540" step="1" value="270"></div></label>
+<label>Kortingscode <span>Discount code (optional)</span><div class="rg"><input id="kc" type="text" autocomplete="off"><button type="button" id="ka">Toepassen / Apply</button></div></label>
+<p id="km" style="margin:0;font-weight:600"></p>
+<label>Telefoonnummer voor noodgevallen <span>Phone number for emergencies</span><input id="ot" type="tel" autocomplete="tel" required></label>
+<div class="lb">Contact via WhatsApp of bellen <span>Contact via WhatsApp or call</span></div>
+<div class="rps"><label class="rp"><input type="radio" name="oc" value="WhatsApp" checked><span>WhatsApp</span></label><label class="rp"><input type="radio" name="oc" value="Bellen"><span>Bellen / Call</span></label></div>
+<div class="lb">Betaalmethode <span>Payment method</span></div>
+<div class="rps"><label class="rp"><input type="radio" name="op" value="iDEAL" checked><span>iDEAL (Tikkie)</span></label><label class="rp"><input type="radio" name="op" value="PayPal"><span>PayPal</span></label><label class="rp"><input type="radio" name="op" value="Crypto"><span>Crypto</span></label></div>
+<p style="margin:0;font-size:.85rem;opacity:.8">De betaling wordt via sms of WhatsApp naar je gestuurd. / The payment request is sent to you via SMS or WhatsApp.</p>
+<button type="button" id="os">Verstuur aanvraag / Send request</button>
+<p id="oz">Bedankt! Je mailapp opent nu, druk daar op verzenden. / Thanks! Your mail app is opening, just press send.</p>
+</div></div></section>
+
+<section class="grid contact" id="contact" style="margin-top:16px">
+<div class="box big rv ac">
+<button type="button" class="cbar" id="cbar" aria-expanded="false"><span>Contact support<small>Neem contact met ons op / Get in touch</small></span><i></i></button>
+<div class="cbody" id="cb" inert><div class="cin"><div class="cw">
+<div><h2>Contact</h2><p>Neem contact met ons op, we reageren snel.</p><p>Get in touch, we reply quickly.</p></div>
+<div class="links">
+<a href="mailto:vormwerkwebstudio@hotmail.com">Support: vormwerkwebstudio@hotmail.com</a>
+<a href="https://www.instagram.com/vormwerkwebstudios.nl" target="_blank" rel="noopener">Instagram: vormwerkwebstudios.nl</a>
+</div>
+<div class="f" id="cf">
+<label>Naam of bedrijfsnaam <span>Name or company name</span><input id="fn" type="text" autocomplete="organization" required></label>
+<label>E-mailadres <span>Email address</span><input id="fe" type="email" autocomplete="email" required></label>
+<label>Bericht <span>Message</span><textarea id="fm" required></textarea></label>
+<label>Bestelnummer (optioneel) <span>Order number (optional)</span><input id="fo" type="text" autocomplete="off" placeholder="VW-..."></label>
+<button type="button" id="fs">Verzend / Send</button>
+<p id="ok">Bedankt! Je mailapp opent nu, druk daar op verzenden. / Thanks! Your mail app is opening, just press send.</p>
+</div>
+</div></div></div></div>
+</section>
+<section class="grid" style="margin-bottom:56px"><div class="box big rv" style="background:var(--card);color:var(--ink);border-color:var(--line);min-height:0"><div><h2>Hosting</h2><p>Wij hosten normaal geen websites, maar soms is dat mogelijk op aanvraag.</p><p>We don’t normally host websites, but occasionally it’s possible on request.</p></div></div></section>
+<footer>© 2026 Vormwerk Web Studios</footer>
+</div>
+<div class="tst" id="tst" role="status"></div>
+<div class="ov" id="acp"><div class="pop" role="dialog" aria-label="Account"><h2 id="aht">Bestelgeschiedenis</h2><p>Order history · Opgeslagen in deze browser / Saved in this browser</p>
+<div id="ohl"></div>
+<p id="ohe" style="margin:0">Nog geen bestellingen. / No orders yet.</p>
+<button class="x" id="a6" type="button">Geschiedenis wissen / Clear history</button>
+<button class="x" id="a7" type="button">Sluiten / Close</button>
+</div></div>
+<div class="ov" id="pop"><div class="pop" role="dialog" aria-label="Voorbeeld websites"><h2>Kies een voorbeeld</h2><p>Choose an example</p>
+<button class="pb" data-d="d1"><b>Webshop</b><small>testwebsite1.com</small></button>
+<button class="pb" data-d="d2"><b>Organisatie / Organisation</b><small>testwebsite2.com</small></button>
+<button class="pb" data-d="d3"><b>Portfolio</b><small>testwebsite3.com</small></button>
+<button class="x" id="px">Sluiten / Close</button></div></div>
+<div class="demo" id="dd" data-url="vormwerkwebstudios.nl/bestelling"><div class="in2" style="text-align:center;padding-top:48px">
+<svg class="a ck" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#3b5bff"/><path d="M28 50l14 14 27-30"/></svg>
+<h3 class="a" style="--d:.2s">Bedankt voor je bestelling!</h3>
+<p class="a" style="--d:.3s;color:#666;margin:0">Thank you for your order!</p>
+<div class="a onr" style="--d:.4s">Bestelnummer / Order number<b id="onr">VW-000000</b></div>
+<p class="a sm" id="osum" style="--d:.5s"></p>
+<div class="a wk" style="--d:.6s">Je website wordt uiterlijk binnen 1 week klaar gemaakt. In sommige gevallen duurt het langer, maar we sturen dat altijd door.<span>Your website will be ready within 1 week at the latest. In some cases it takes longer, but we will always let you know.</span><div style="margin-top:16px">De betaling wordt via sms of WhatsApp naar je gestuurd.<span>The payment request will be sent to you via SMS or WhatsApp.</span></div></div>
+<a class="a bb" id="omb" href="#" style="--d:.65s;display:inline-block;text-decoration:none;background:#e8edff;color:#1b1b1f;margin:0 6px 10px">E-mail mijn bestelnummer / Email me my order number</a>
+<button class="a bb" id="ob2" style="--d:.7s">Terug naar de website / Back to the website</button>
+</div></div>
+<div class="demo" id="d1" data-url="testwebsite1.com"><div class="in2">
+<div class="dh"><span style="font-size:1.5rem">nook.</span><span class="cart">Winkelwagen / Cart <em id="cc" style="font-style:normal">0</em></span></div>
+<section class="a h1s"><h3>Wonen met een glimlach.</h3><p style="margin:0;color:#555">Handgemaakte woonaccessoires. Gratis verzending vanaf €50.</p></section>
+<div class="pg">
+<article class="a prod" style="--d:.15s"><div class="pi" style="--c:#e9a38b;border-radius:50% 50% 14px 14px"></div><h4>Vaas Luna</h4><p>€29</p><button class="add">In winkelwagen</button></article>
+<article class="a prod" style="--d:.25s"><div class="pi" style="--c:#f2c66d;border-radius:50%;animation-delay:.5s"></div><h4>Kaars Amber</h4><p>€14</p><button class="add">In winkelwagen</button></article>
+<article class="a prod" style="--d:.35s"><div class="pi" style="--c:#9db8a5;border-radius:24px;animation-delay:1s"></div><h4>Plaid Wolk</h4><p>€59</p><button class="add">In winkelwagen</button></article>
+<article class="a prod" style="--d:.45s"><div class="pi" style="--c:#b9a6d8;border-radius:14px 14px 50% 50%;animation-delay:1.5s"></div><h4>Mand Rotan</h4><p>€34</p><button class="add">In winkelwagen</button></article>
+</div></div></div>
+<div class="demo" id="d2" data-url="testwebsite2.com"><div class="in2">
+<div class="dh"><span style="font-size:1.3rem">Samen Sterk</span><span style="color:#666;font-weight:500">Stichting</span></div>
+<section class="a h2s"><h3>Samen maken we de buurt sterker.</h3><p>Wij brengen mensen samen met hulp, lessen en activiteiten voor iedereen in de wijk.</p></section>
+<div class="a st" style="--d:.2s"><div><b data-n="1200">0</b>bewoners</div><div><b data-n="85">0</b>vrijwilligers</div><div><b data-n="14">0</b>projecten</div></div>
+<h3 class="a" style="--d:.3s;font-size:1.8rem">Wat doen wij?</h3>
+<div class="a wd" style="--d:.35s"><h4>Buurthulp</h4><p>Vrijwilligers helpen met boodschappen, klusjes en gezelschap.</p></div>
+<div class="a wd" style="--d:.45s"><h4>Jongerenwerk</h4><p>Huiswerkbegeleiding en sportavonden in het buurthuis.</p></div>
+<div class="a wd" style="--d:.55s"><h4>Taallessen</h4><p>Gratis Nederlandse les voor nieuwe buurtgenoten.</p></div>
+<h3 class="a" style="--d:.6s;font-size:1.8rem;margin-top:32px">Contact us</h3>
+<div class="a ct" style="--d:.65s"><span>TikTok: @samensterk.wijk</span><span>Instagram: @samensterk.wijk</span><span>info@samensterk-voorbeeld.nl</span></div>
+</div></div>
+<div class="demo dk" id="d3" data-url="testwebsite3.com"><div class="in2">
+<div class="dh"><span style="font-size:1.3rem">Lumen Studio</span><span style="opacity:.6;font-weight:400">Fotografie</span></div>
+<section class="hr3"><div class="orb"></div><h3><span class="w" style="--d:.1s">Licht,</span> <span class="w" style="--d:.35s">vastgelegd.</span></h3><p class="a" style="--d:.7s;position:relative;opacity:.75;max-width:40ch;margin:0">Portretten, bruiloften en merkverhalen met aandacht voor het moment.</p></section>
+<div class="mq"><span>Portret · Bruiloft · Merk · Reportage · Portret · Bruiloft · Merk · Reportage · Portret · Bruiloft · Merk · Reportage · Portret · Bruiloft · Merk · Reportage · </span></div>
+<div class="g3">
+<div class="t tall sr" style="--g:linear-gradient(135deg,#c97b63,#3a1f2b,#c97b63)"><span>Zonsopgang</span></div>
+<div class="t sr" style="--g:linear-gradient(135deg,#6f8fa8,#14202b,#6f8fa8)"><span>Stilte</span></div>
+<div class="t sr" style="--g:linear-gradient(135deg,#d8b45e,#4b3516,#d8b45e)"><span>Gouden uur</span></div>
+<div class="t sr" style="--g:linear-gradient(135deg,#7da38a,#17261d,#7da38a)"><span>Bos</span></div>
+<div class="t sr" style="--g:linear-gradient(135deg,#b9a6d8,#2a2140,#b9a6d8)"><span>Avond</span></div>
+</div>
+<p style="text-align:center;margin:56px 0 0"><span class="bk sr">Boek een shoot</span></p>
+</div></div>
+<script>
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll(".rv").forEach(function(el,i){el.style.transitionDelay=(i%3)*.1+"s";io.observe(el)});
+var ds=document.querySelectorAll(".demo"),pop=document.getElementById("pop");
+ds.forEach(function(d){var b=document.createElement("div");b.className="bar";b.innerHTML='<i></i><span class="url">'+d.dataset.url+'</span><button>Sluiten / Close</button>';b.querySelector("button").onclick=cl;d.insertBefore(b,d.firstChild)});
+function cd(){var d=document.querySelector(".demo.open");if(!d||d.classList.contains("out"))return;d.classList.add("out");setTimeout(function(){d.classList.remove("open","out");var p=pop.querySelector(".pop");p.style.animation="none";void p.offsetWidth;p.style.animation="";if(!pop.classList.contains("open"))document.body.style.overflow=""},400)}
+function cp(){if(pop.classList.contains("out"))return;pop.classList.add("out");setTimeout(function(){pop.classList.remove("open","out");document.body.style.overflow=""},300)}
+function cl(){if(document.querySelector(".demo.open"))cd();else if(pop.classList.contains("open"))cp()}
+document.getElementById("op").onclick=function(e){e.preventDefault();document.body.style.overflow="hidden";pop.classList.add("open")};
+document.getElementById("px").onclick=cp;
+pop.onclick=function(e){if(e.target===pop)cp()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")cl()});
+document.querySelectorAll(".pb").forEach(function(b){b.onclick=function(){var d=document.getElementById(b.dataset.d);d.classList.add("open");d.scrollTop=0;document.body.style.overflow="hidden";
+var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add("on")})},{root:d,threshold:.12});d.querySelectorAll(".sr").forEach(function(el){el.classList.remove("on");io2.observe(el)});
+d.querySelectorAll("[data-n]").forEach(function(el){var t=+el.dataset.n,s=null;function f(ts){s=s||ts;var p=Math.min((ts-s)/1400,1);el.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}});
+var cn=0;document.querySelectorAll("#d1 .add").forEach(function(b){b.onclick=function(){cn++;var c=document.getElementById("cc");c.textContent=cn;var p=c.parentNode;p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump");b.textContent="Toegevoegd ✓"}});
+function showOrder(no,c){sv(no,c);var d=document.getElementById("dd");document.getElementById("onr").textContent=no;document.getElementById("omb").href="mailto:"+encodeURIComponent(document.getElementById("oe").value)+"?subject="+encodeURIComponent("Bedankt voor je bestelling "+no)+"&body="+encodeURIComponent("Bedankt voor je bestelling!\n\nHier is je bestelnummer: "+no+"\n\nJe website wordt uiterlijk binnen 1 week klaar gemaakt. In sommige gevallen duurt het langer, maar we sturen dat altijd door.\n\nVormwerk Web Studios");document.getElementById("osum").textContent="Budget €"+ob.value+(kd?" → €"+fin()+" (10% korting / discount)":"")+" · Contact via "+c+" · Betaling: "+document.querySelector("input[name=op]:checked").value;d.classList.add("open");d.scrollTop=0;document.body.style.overflow="hidden"}
+document.getElementById("ob2").onclick=cd;
+var ob=document.getElementById("ob"),obv=document.getElementById("obn");
+var kc=document.getElementById("kc"),km=document.getElementById("km"),kd=false;
+function fin(){return (Math.round(ob.value*90)/100).toString().replace(".",",")}
+function ku(){if(kd)km.textContent="10% korting toegepast ✓ €"+ob.value+" → €"+fin()+" / 10% discount applied"}
+document.getElementById("ka").onclick=function(){var v=kc.value.trim().toLowerCase();kd=v==="firsttime123";if(kd)ku();else km.textContent=v?"Ongeldige code / Invalid code":""};
+kc.oninput=function(){kd=false;km.textContent=""};
+var kl=function(){setTimeout(ku,0)};ob.addEventListener("input",kl);obv.addEventListener("input",kl);obv.addEventListener("change",kl);
+ob.oninput=function(){obv.value=ob.value;obv.classList.remove("bump");void obv.offsetWidth;obv.classList.add("bump")};
+obv.oninput=function(){var v=+obv.value;if(v>=135&&v<=540)ob.value=v};
+obv.onchange=function(){var v=Math.round(+obv.value)||270;v=Math.min(540,Math.max(135,v));obv.value=v;ob.value=v};
+document.getElementById("os").onclick=function(){
+var i=document.getElementById("oi"),e=document.getElementById("oe"),t=document.getElementById("ot"),z=document.getElementById("oz"),b=this;
+var nm=document.getElementById("on"),co=document.getElementById("oco"),st=document.getElementById("ost");var f=[nm,st,i,e,t];for(var k=0;k<f.length;k++){if(!f[k].checkValidity()){f[k].reportValidity();return}}
+kd=kc.value.trim().toLowerCase()==="firsttime123";ku();var pm=document.querySelector("input[name=op]:checked").value;var c=document.querySelector("input[name=oc]:checked").value,no="VW-"+Date.now().toString(36).toUpperCase().slice(-4)+Math.floor(1000+Math.random()*9000),sub="Bestelling "+no+" - Nieuwe websiteaanvraag \u20ac"+ob.value;
+var body="Bestelnummer: "+no+"\nNaam: "+nm.value+"\nBedrijf: "+(co.value||"-")+"\nStad: "+st.value+"\nWens: "+i.value+"\nWebshop: "+(document.getElementById("owb").checked?"Ja":"Nee")+"\nBudget: \u20ac"+ob.value+"\nKortingscode: "+(kd?"firsttime123 (10%) - na korting €"+fin():"geen")+"\nE-mail: "+e.value+"\nTelefoon: "+t.value+"\nContact via: "+c+"\nBetaalmethode: "+pm;
+function fb(){var a=document.createElement("a");a.href="mailto:vormwerkwebstudio@hotmail.com?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);a.target="_blank";document.body.appendChild(a);a.click();a.remove();showOrder(no,c)}
+b.disabled=true;
+fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:"baeacaa0-2576-49bb-a394-d23d75819a9a",email:e.value,subject:sub,from_name:"Vormwerk Web Studios",bestelnummer:no,name:nm.value,bedrijf:co.value,stad:st.value,webshop:(document.getElementById("owb").checked?"Ja":"Nee"),message:body,budget:"\u20ac"+ob.value,telefoon:t.value,contact_via:c,betaalmethode:pm})}).then(function(r){return r.json()}).then(function(d){if(!d.success)throw 0;showOrder(no,c);i.value=e.value=t.value=nm.value=co.value=st.value=""}).catch(fb).then(function(){b.disabled=false});
+};
+var ac=document.querySelector(".ac"),cb=document.getElementById("cb"),cbar=document.getElementById("cbar");
+function tc(o){ac.classList.toggle("open",o);cbar.setAttribute("aria-expanded",o);cb.inert=!o}
+cbar.onclick=function(){tc(!ac.classList.contains("open"))};
+document.querySelector(".pill").addEventListener("click",function(){tc(true)});
+var acp=document.getElementById("acp"),acb=document.getElementById("acb"),A={},tt;
+var af=[["a1","n","on","fn"],["a2","c","oco"],["a3","e","oe","fe"],["a4","t","ot"],["a5","s","ost"]];
+function ts(m){var x=document.getElementById("tst");x.textContent=m;x.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){x.classList.remove("on")},3500)}
+function aui(){var n=(A.n||"").trim();if(n)acb.textContent=n.charAt(0).toUpperCase();else acb.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';acb.setAttribute("aria-label",n?"Account: "+n:"Account");document.getElementById("aht").textContent=n?"Hoi "+n+"!":"Jouw account"}
+function afl(force){af.forEach(function(r){var v=A[r[1]]||"";for(var i=2;i<r.length;i++){var el=document.getElementById(r[i]);if(el&&(force||!el.value))el.value=v}})}
+function acx(){if(!acp.classList.contains("open")||acp.classList.contains("out"))return;acp.classList.add("out");setTimeout(function(){acp.classList.remove("open","out");document.body.style.overflow=""},300)}
+acb.onclick=function(){oh();acp.classList.add("open");document.body.style.overflow="hidden"};
+document.getElementById("a7").onclick=acx;acp.onclick=function(e){if(e.target===acp)acx()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")acx()});
+function sv(no,c){try{var h=JSON.parse(localStorage.getItem("vw_orders"))||[];h.unshift({n:no,d:new Date().toLocaleDateString("nl-NL"),b:ob.value,k:kd?fin():"",c:c,p:document.querySelector("input[name=op]:checked").value,w:document.getElementById("owb").checked});localStorage.setItem("vw_orders",JSON.stringify(h.slice(0,20)))}catch(x){}}
+function oh(){var L=document.getElementById("ohl"),h=[];try{h=JSON.parse(localStorage.getItem("vw_orders"))||[]}catch(x){}L.textContent="";document.getElementById("ohe").style.display=h.length?"none":"block";h.forEach(function(o){var d=document.createElement("div");d.className="ho";var b=document.createElement("b");b.textContent=o.n;var s=document.createElement("span");s.textContent=o.d+" · €"+o.b+(o.k?" → €"+o.k:"")+" · "+o.p+(o.w?" · Webshop":"")+" · "+o.c;d.appendChild(b);d.appendChild(s);L.appendChild(d)})}
+document.getElementById("a6").onclick=function(){try{localStorage.removeItem("vw_orders")}catch(x){}oh();ts("Geschiedenis gewist / History cleared")};
+acb.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
+oh();
+document.getElementById("fs").onclick=function(){
+var n=document.getElementById("fn"),e=document.getElementById("fe"),m=document.getElementById("fm");
+var f=[n,e,m];for(var i=0;i<f.length;i++){if(!f[i].checkValidity()){f[i].reportValidity();return}}
+var body="Naam / Name: "+n.value+"\nE-mail: "+e.value+"\nBestelnummer: "+(document.getElementById("fo").value.trim()||"-")+"\n\n"+m.value;
+var ok=document.getElementById("ok"),b=document.getElementById("fs");
+function fb(){var a=document.createElement("a");
+a.href="mailto:vormwerkwebstudio@hotmail.com?subject="+encodeURIComponent("Support - Bericht via website van "+n.value)+"&body="+encodeURIComponent(body);
+a.target="_blank";document.body.appendChild(a);a.click();a.remove();ok.style.display="block"}
+b.disabled=true;
+fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:"baeacaa0-2576-49bb-a394-d23d75819a9a",name:n.value,email:e.value,bestelnummer:document.getElementById("fo").value.trim()||"-",message:m.value,subject:"Support - Bericht via website van "+n.value,from_name:"Vormwerk Web Studios"})}).then(function(r){return r.json()}).then(function(d){if(!d.success)throw 0;ok.textContent="Bedankt, je bericht is verzonden! / Thanks, your message has been sent!";ok.style.display="block";n.value=e.value=m.value=""}).catch(fb).then(function(){b.disabled=false});
+};
+document.querySelectorAll(".f [required]").forEach(function(el){var l=el.closest("label"),t=l&&l.firstChild;if(!t||t.nodeType!==3)return;var d=document.createElement("div"),s=document.createElement("small");s.className="rq";s.textContent="(verplicht / required)";l.insertBefore(d,t);d.appendChild(t);d.appendChild(s)});
+</script>
+</body>
+</html>
